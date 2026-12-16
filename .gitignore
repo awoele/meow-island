@@ -1,0 +1,10 @@
+build/
+.DS_Store
+.signing-identity
+.env
+.env.*
+*.app/
+*.p12
+*.pem
+*.key
+*.log

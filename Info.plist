@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>zh_CN</string>
+	<key>CFBundleDisplayName</key>
+	<string>喵岛</string>
+	<key>CFBundleExecutable</key>
+	<string>MeowIsland</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.shane.meowisland</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>喵岛</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.6.0</string>
+	<key>CFBundleVersion</key>
+	<string>60</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.entertainment</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>喵岛需要读取 Spotify 或音乐正在播放的歌曲，并帮你暂停、切歌。</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>喵岛会在会议开始前提醒你，并在小岛里显示今天的日程。日程只在本机读取。</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>喵岛会在会议开始前提醒你，并在小岛里显示今天的日程。日程只在本机读取。</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>公主喵岛 · 本机陪伴，AI 内容由你选择分享</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>仅在你点击麦克风后启用，最多20秒，把语音转成可编辑草稿；不会后台监听或自动发送。</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>喵岛的待办会同步到“提醒事项”，在小岛里添加、勾选或删除，会同步到你的 Mac 和 iPhone。只在本机读取。</string>
+	<key>NSRemindersUsageDescription</key>
+	<string>喵岛的待办会同步到“提醒事项”，在小岛里添加、勾选或删除，会同步到你的 Mac 和 iPhone。只在本机读取。</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>仅使用设备端中文语音识别生成草稿；不支持本机识别时明确提示，不上传音频。</string>
+</dict>
+</plist>
