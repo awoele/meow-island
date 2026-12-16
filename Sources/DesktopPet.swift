@@ -184,7 +184,7 @@ final class DesktopPetController: ObservableObject {
     private var bottomMargin: CGFloat { size * 0.3 }
 
     private init() {
-        let saved = UserDefaults.standard.double(forKey: "desk.size")
+        let saved = MeowDefaults.shared.double(forKey: "desk.size")
         if saved >= 60 { size = CGFloat(saved) }
     }
 
@@ -265,8 +265,14 @@ final class DesktopPetController: ObservableObject {
 
     func setSize(_ value: CGFloat) {
         size = value
-        UserDefaults.standard.set(Double(value), forKey: "desk.size")
+        MeowDefaults.shared.set(Double(value), forKey: "desk.size")
         layoutCat()
+    }
+
+    func stop() {
+        timer?.invalidate(); timer = nil
+        panel?.orderOut(nil)
+        isOut = false; isCarrying = false
     }
 
     // MARK: - Lifecycle
@@ -276,6 +282,8 @@ final class DesktopPetController: ObservableObject {
         let screen = screenProvider() ?? NSScreen.main ?? NSScreen.screens[0]
         screenFrame = screen.frame
         visible = screen.visibleFrame
+        mouse = UIReview.isEnabled ? .zero : NSEvent.mouseLocation
+        lastMouse = mouse; mouseVel = .zero
         if panel == nil {
             let p = NSPanel(contentRect: screenFrame, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
             p.level = .floating
@@ -494,8 +502,8 @@ final class DesktopPetController: ObservableObject {
         let dt = CGFloat(min(0.05, max(0.001, t - lastTick)))
         lastTick = t
         guard isOut else { return }
-        let buttons = NSEvent.pressedMouseButtons
-        mouse = previewMouse ?? NSEvent.mouseLocation
+        let buttons = UIReview.isEnabled ? 0 : NSEvent.pressedMouseButtons
+        mouse = previewMouse ?? (UIReview.isEnabled ? lastMouse : NSEvent.mouseLocation)
         let delta = CGVector(dx: mouse.x - lastMouse.x, dy: mouse.y - lastMouse.y)
         let k = 1 - exp(-dt * 18)
         mouseVel = CGVector(dx: mouseVel.dx + (delta.dx / dt - mouseVel.dx) * k, dy: mouseVel.dy + (delta.dy / dt - mouseVel.dy) * k)
@@ -1461,6 +1469,7 @@ final class DesktopPetController: ObservableObject {
     // MARK: Surfaces
 
     private func refreshWindows(force: Bool) {
+        guard !UIReview.isEnabled else { return }
         let t = Self.now
         guard force || t - windowsAt > 0.25 else { return }
         windowsAt = t

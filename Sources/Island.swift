@@ -288,6 +288,7 @@ final class IslandWindowController: NSObject {
     // MARK: Pointer handling
 
     private func installMonitors() {
+        guard !UIReview.isEnabled else { return }
         let moveEvents: NSEvent.EventTypeMask = [.mouseMoved, .leftMouseDragged, .leftMouseUp]
         if let global = NSEvent.addGlobalMonitorForEvents(matching: moveEvents, handler: { [weak self] _ in
             MainActor.assumeIsolated { self?.releaseIfNeeded(); self?.updatePointer() }

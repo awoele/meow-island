@@ -39,6 +39,7 @@ final class SystemMonitor: ObservableObject {
     private let queue = DispatchQueue(label: "meowisland.audio")
 
     init() {
+        guard !UIReview.isEnabled else { return }
         battery = Self.readBattery()
         installBatteryWatcher()
         refreshOutputDevice(announce: false)

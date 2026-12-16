@@ -263,6 +263,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationWillTerminate(_ notification: Notification) {
         island?.stop()
+        DesktopPetController.shared.stop()
         sceneTimer?.invalidate()
         env.voice.cancelListening()
         env.voice.stopSpeaking()
